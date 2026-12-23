@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Luca Leporati — Backend Engineer",
   description:
-    "Backend engineer with experience in building data-intensive systems, high-throughput pipelines, and OLAP migrations at scale.",
+    "Backend engineer in Brussels. Java, Spring Boot, MySQL, ClickHouse and AI agents: I build product features and make data-heavy systems fast.",
 };
 
 export default function RootLayout({

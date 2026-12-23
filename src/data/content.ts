@@ -35,7 +35,7 @@ export interface Project {
 export const profile = {
   name: "Luca Leporati",
   title: "Backend Engineer",
-  tagline: "I turned a 50-minute pipeline into a 30-second one. I build backend systems that perform at scale.",
+  tagline: "I make data-heavy backends fast and keep them running. Java, Spring Boot, ClickHouse, and lately AI agents.",
   email: "luca.leporati@outlook.com",
   linkedin: "https://www.linkedin.com/in/luca-leporati",
   github: "https://github.com/Lepo00",
@@ -53,28 +53,30 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.soda.io",
     logo: "/portfolio/images/soda.png",
     description:
-      "Core backend engineer on a data-quality testing platform used by enterprise clients. Focused on performance-critical systems and infrastructure scalability.",
+      "Backend engineer on Soda's data quality platform: Java, Spring Boot, MySQL, ClickHouse, Python, AWS. Main backend author of data standards (reusable sets of checks), from proof of concept to public beta. Promoted in September 2026.",
     bullets: [
-      "Achieved a 102× performance improvement on the dataset ingestion pipeline — reducing processing time from ~50 minutes to ~30 seconds through batch optimization, query rewriting, and architectural redesign.",
-      "Drove the migration of analytical workloads from MySQL (OLTP) to ClickHouse (OLAP), enabling sub-second query performance on datasets that previously timed out.",
-      "Designed and implemented Terraform-based infrastructure scaling to handle variable workloads, reducing cloud costs while maintaining SLA targets.",
-      "Owned end-to-end feature delivery from design through production, including on-call support and incident resolution.",
-      "Adopted AI-assisted development workflows with Claude Code, accelerating code review cycles and reducing debugging time across the team.",
+      "Ran the sorting-key migration (no downtime) that let ClickHouse serve every customer and switched it on in production, then built the backend of the new dashboards on it: an aggregation API over 18 refreshable materialized views.",
+      "Cut ClickHouse compute cost by about half: new sorting keys on the production tables while data kept flowing, bounded refresh reads and one replica fewer per production service. US p99 query latency went from 1.2-2 s to 230-350 ms.",
+      "Redesigned dataset discovery for very large data sources. The backend used to run out of memory after 6 minutes on 30,000 datasets. It now ingests 50,000 in 5 seconds in a test, and took one minute for 62,000 in the first production run.",
+      "Built admission control for scan uploads: under load the backend answers 429 with Retry-After and clients retry (Java backend, both Python engines). Batched the ingestion write path.",
+      "Built backend and infrastructure for AI features, and led the public REST API work that lets AI agents do more through MCP.",
+      "On call for the backend: incident root causes, customer escalations, SOC 2 capacity reviews.",
+      "Work with coding agents every day (Claude Code, Codex). Colleagues use agent skills I wrote, and I set up agent code review in CI for two repositories.",
     ],
   },
   {
     company: "European Parliament",
-    role: "Software Engineer",
+    role: "Java Software Engineer (Trainee)",
     location: "Brussels",
     locationType: "Onsite",
-    period: "Mar 2024 — Aug 2024",
+    period: "Mar 2024 — Jul 2024",
     companyUrl: "https://www.europarl.europa.eu",
     logo: "/portfolio/images/european-parliament.png",
     description:
-      "Selected from 200+ applicants for a competitive traineeship. Built production features for the Parliament's Newsroom platform serving millions of EU citizens.",
+      "Five-month traineeship in the Webmaster Unit of the Directorate-General for Communication. Working language: English.",
     bullets: [
-      "Delivered full-stack features end-to-end using Java 15, Spring Boot, Hibernate, and Oracle — from database schema design with Flyway migrations to JSP frontend rendering.",
-      "Worked autonomously in an international, English-speaking environment with cross-functional teams across multiple EU institutions.",
+      "Started with testing and defect reports, then built front-end and back-end features for Scribo, the in-house CMS behind the Parliament's news website.",
+      "Java 15, Spring Boot, Hibernate, Flyway, Oracle SQL, CI/CD.",
     ],
   },
   {
@@ -86,11 +88,11 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.capgemini.com",
     logo: "/portfolio/images/capgemini.png",
     description:
-      "Consultant for Simest (CDP Group), a state-owned company managing corporate financing for Italian businesses expanding internationally.",
+      "Consultant for SIMEST (CDP group), a state-owned company that provides loans and financing to Italian businesses.",
     bullets: [
-      "Designed and built the loan recovery module end-to-end — from requirements gathering with product managers to production deployment.",
-      "Developed complex business logic in Java and PL/SQL, working with Oracle databases handling sensitive financial data.",
-      "Collaborated directly with stakeholders to translate business requirements into technical solutions for a mission-critical government system.",
+      "Worked on a web platform that processes applications for subsidised loans: Java 8 business logic, PL/SQL on Oracle, JSP.",
+      "Implemented the litigation management module that the company uses for debt recovery.",
+      "Worked directly with business analysts and end users, under tight deadlines and changing requirements.",
     ],
   },
   {
@@ -102,11 +104,11 @@ export const experiences: Experience[] = [
     companyUrl: "https://anoki.it",
     logo: "/portfolio/images/anoki.png",
     description:
-      "Built backend systems across multiple client projects — from electronic payment processing to media platform APIs.",
+      "Backend for two client products: an electronic payments application and a platform for journalists' video content. Hired after my internship here.",
     bullets: [
-      "Designed and shipped REST APIs with Java 11 and Spring Boot, with comprehensive test coverage using JUnit 5.",
-      "Built a serverless GraphQL API with Node.js and AWS Lambda, reducing infrastructure costs compared to the previous always-on architecture.",
-      "Containerized services with Docker and managed PostgreSQL databases, establishing deployment patterns reused across projects.",
+      "REST APIs in Java 11 and Spring Boot, tested with JUnit 5 and Postman.",
+      "Node.js services on AWS: Lambda, Cognito, S3, DynamoDB, MediaConvert.",
+      "PostgreSQL, Docker, email delivery with SendGrid and Mailchimp.",
     ],
   },
 ];
@@ -115,28 +117,28 @@ export const education: Education[] = [
   {
     institution: "Vrije Universiteit Brussel (VUB)",
     degree: "MSc — Applied Informatics: AI & Data Science",
-    period: "2025 — Ongoing",
+    period: "2025 — 2027",
     url: "https://www.vub.be/en/studying-vub/all-study-programmes-vub/bachelors-and-masters-programmes-vub/master-applied-informatics-artificial-intelligence-data-science",
     logo: "/portfolio/images/vub.png",
-    note: "Specializing in big data technology, machine learning, and data management at scale",
+    note: "Option Big Data Technology, as an evening programme next to my job. Thesis in progress at the Software Languages Lab: LLM-assisted repair of policy-as-code violations in Kubernetes manifests.",
   },
   {
     institution: "International Telematic University UNINETTUNO",
     degree: "BSc — Computer Engineering",
     period: "2021 — 2023",
-    grade: "94",
+    grade: "94/110",
     url: "https://www.uninettunouniversity.net/en/corso-laurea-ingegneria-informatica.aspx",
     logo: "/portfolio/images/uninettuno.png",
-    note: "Thesis on machine learning with TensorflowJS. Coursework spanning algorithms, databases, computer networks, operating systems, software engineering, electronics, and AI/deep learning foundations. Strong emphasis on mathematical rigor (calculus, linear algebra, probability & statistics) applied to engineering problems. Degree legally recognized across the EU by the Italian Ministry of University and Research.",
+    note: "Completed in about two years while working full time. Thesis on machine-learning algorithms for image recognition and classification with TensorFlow.js. Coursework in algorithms, databases, computer networks, operating systems, software engineering and electronics, on a base of calculus, linear algebra, probability and statistics. Degree legally recognized across the EU by the Italian Ministry of University and Research.",
   },
   {
     institution: "ITS FondazioneJAC (JobsAcademy)",
-    degree: "Higher Technical Diploma — Software Development",
+    degree: "Higher Technical Diploma (EQF 5) — Web Design & Software Development",
     period: "2019 — 2021",
-    grade: "97",
+    grade: "97/100",
     url: "https://jac-its.it/en/courses/software-area/",
     logo: "/portfolio/images/jac.png",
-    note: "Italy's largest ITS network. Hands-on training with 30%+ time in companies. Full-stack development with real client projects.",
+    note: "2,000 hours of training, 800 of them in companies.",
   },
   {
     institution: "ITIS Marzoli",
@@ -147,35 +149,63 @@ export const education: Education[] = [
 ];
 
 export const skillGroups: SkillGroup[] = [
-  { category: "Languages", skills: ["Java", "JavaScript", "SQL"] },
-  { category: "Frameworks", skills: ["Spring Boot", "Node.js", "Hibernate"] },
+  { category: "Languages", skills: ["Java", "SQL", "Python", "JavaScript"] },
+  {
+    category: "Frameworks",
+    skills: ["Spring Boot", "Hibernate", "Node.js", "Angular"],
+  },
   {
     category: "Databases",
-    skills: ["Oracle", "PostgreSQL", "MySQL", "ClickHouse", "DynamoDB"],
+    skills: ["MySQL", "ClickHouse", "PostgreSQL", "Oracle", "DynamoDB"],
   },
-  { category: "Cloud & Infra", skills: ["AWS", "Terraform", "Docker"] },
-  { category: "Tools", skills: ["Git", "Jira", "Linear"] },
-  { category: "API", skills: ["REST", "GraphQL"] },
+  {
+    category: "Cloud & Infra",
+    skills: ["AWS", "Terraform", "Docker", "Kubernetes"],
+  },
+  { category: "AI", skills: ["LLM APIs", "MCP", "Coding agents"] },
+  {
+    category: "APIs & Tools",
+    skills: ["REST", "OpenAPI", "GraphQL", "Git", "GitHub Actions", "Datadog"],
+  },
 ];
 
 export const projects: Project[] = [
   {
-    title: "102× Pipeline Performance Optimization",
+    title: "ClickHouse Cost Optimization",
     description:
-      "Took a dataset ingestion pipeline from ~50 minutes to ~30 seconds. Identified bottlenecks through profiling, redesigned the batch processing architecture, rewrote critical SQL queries, and eliminated redundant I/O operations. The improvement unblocked customers who were hitting timeout limits on large datasets.",
-    technologies: ["Java 21", "MySQL", "ClickHouse", "Profiling"],
+      "Cut the compute cost of Soda's ClickHouse analytics database by about half. I wrote a Python tool that changes the sorting keys of production tables while data keeps flowing (chunked copy, catch-up, a check for lost rows before the swap), bounded the heaviest refresh reads and removed one replica per production service. US p99 query latency went from 1.2-2 s to 230-350 ms.",
+    technologies: ["ClickHouse", "Python", "SQL", "pytest"],
   },
   {
-    title: "MySQL → ClickHouse OLAP Migration",
+    title: "Dashboards Backend on ClickHouse",
     description:
-      "Led the migration of analytical query workloads from MySQL to ClickHouse. Designed the data modeling strategy for columnar storage, built the ETL pipeline, and migrated dashboards and reporting queries. Result: queries that previously timed out now return in under a second.",
-    technologies: ["MySQL", "ClickHouse", "Terraform", "ETL"],
+      "Backend of Soda's configurable dashboards: an aggregation API (measures by dimension, time grain, top N, filters) over 18 refreshable materialized views. The schema is declared in Java and reconciled when the service starts.",
+    technologies: ["Java", "ClickHouse", "Materialized views"],
+  },
+  {
+    title: "Dataset Discovery at Scale",
+    description:
+      "Redesigned how very large data sources are discovered and onboarded: a hierarchy table, ingestion that writes only the difference, and recursive queries in the in-house SQL builder. The backend used to run out of memory after 6 minutes on 30,000 datasets. It now ingests 50,000 in 5 seconds in a test.",
+    technologies: ["Java", "MySQL", "Recursive SQL"],
+  },
+  {
+    title: "LLM-Assisted Repair of Kubernetes Policy Violations",
+    description:
+      "MSc thesis, in progress. I mine real fix commits from GitHub, replay each broken and fixed manifest through schema validation and Kyverno policies, and will compare how well local and hosted LLMs repair them.",
+    technologies: ["Python", "Kubernetes", "Kyverno", "LLM APIs"],
+  },
+  {
+    title: "Traffic Speed Prediction with Spark and Kafka",
+    description:
+      "VUB course project: a Spark batch and streaming pipeline over real traffic sensor data, with lag features and a Random Forest model (Spark MLlib), fed through Kafka.",
+    technologies: ["Scala", "Apache Spark", "Kafka", "MLlib"],
+    link: "https://github.com/Lepo00/Big-Data-Processing_Traffic-predictions",
   },
   {
     title: "Machine Learning in the Browser",
     description:
-      "BSc thesis project: built and trained ML models that run entirely client-side using TensorflowJS. Explored the trade-offs between model size, inference speed, and accuracy when moving ML workloads from server to browser.",
-    technologies: ["TensorflowJS", "JavaScript", "Machine Learning"],
-    link: "https://github.com/Lepo00",
+      "BSc thesis: machine-learning algorithms for image recognition and classification that run in the browser with TensorFlow.js (k-NN, regression, MNIST, MobileNet).",
+    technologies: ["TensorFlow.js", "JavaScript", "React"],
+    link: "https://github.com/Lepo00/image-classification",
   },
 ];
