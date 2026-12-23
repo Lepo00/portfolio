@@ -66,14 +66,14 @@ export const experiences: Experience[] = [
   },
   {
     company: "European Parliament",
-    role: "Java Software Engineer (Trainee)",
+    role: "Java Software Engineer",
     location: "Brussels",
     locationType: "Onsite",
-    period: "Mar 2024 — Jul 2024",
+    period: "Mar 2024 — Aug 2024",
     companyUrl: "https://www.europarl.europa.eu",
     logo: "/portfolio/images/european-parliament.png",
     description:
-      "Five-month traineeship in the Webmaster Unit of the Directorate-General for Communication. Working language: English.",
+      "Traineeship in the Webmaster Unit of the Directorate-General for Communication, selected among 200 applicants. Working language: English.",
     bullets: [
       "Started with testing and defect reports, then built front-end and back-end features for Scribo, the in-house CMS behind the Parliament's news website.",
       "Java 15, Spring Boot, Hibernate, Flyway, Oracle SQL, CI/CD.",
