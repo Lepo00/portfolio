@@ -40,7 +40,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/luca-leporati",
   github: "https://github.com/Lepo00",
   location: "Brussels, Belgium",
-  about: `I'm a backend engineer who ships measurable improvements. At Soda, I optimized a data ingestion pipeline from ~50 minutes down to ~30 seconds — a 102× speedup — and led the migration from MySQL to ClickHouse for analytical workloads. Before that, I built features at the European Parliament (selected from 200+ applicants), designed loan recovery systems at Capgemini, and developed payment and media APIs at Anoki. My stack centers on Java, Spring Boot, SQL databases, and cloud infrastructure. I care about production reliability, clean architecture, and solving problems that move the needle. Currently pursuing an MSc in Data Science at VUB to deepen my understanding of the data systems I build.`,
+  about: `I am a backend engineer in Brussels and have been a Java developer since 2021. I work at Soda, a data quality platform, where I build product features and make data-heavy systems fast. On ClickHouse, our analytics database, I ran the migration it needed to serve every customer, built the dashboards backend and cut its compute cost by about half. Since mid-2026 I have also worked on AI: backend for AI features, and I led the public API work that lets AI agents do more in the product through MCP. I use coding agents every day. In the evenings I am doing a master's in Applied Informatics (AI and Data Science) at the Vrije Universiteit Brussel, with a thesis on how well LLMs repair Kubernetes manifests. When I am not at a screen, I am in the mountains with my dogs.`,
 };
 
 export const experiences: Experience[] = [
